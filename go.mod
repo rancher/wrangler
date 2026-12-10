@@ -1,6 +1,6 @@
 module github.com/rancher/wrangler/v3
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/evanphx/json-patch v5.9.11+incompatible
