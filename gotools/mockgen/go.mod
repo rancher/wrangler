@@ -1,6 +1,6 @@
 module github.com/rancher/wrangler/gotools/mockgen
 
-go 1.26.11
+go 1.27.5
 
 tool go.uber.org/mock/mockgen
 
