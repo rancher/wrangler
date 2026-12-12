@@ -283,13 +283,13 @@ func generateOpenAPISchemaFile(customArgs *cgargs.CustomArgs) (string, error) {
 		return "", errors.New("OpenAPI models-schema command not found; please enable GenerateOpenAPI for one or groups")
 	}
 
-	cmd := exec.Command("go", "run", modelsSchemaGo)
-	cmd.Dir = strings.TrimSuffix(filepath.Join(customArgs.OutputBase, customArgs.Options.OutputPackage), "pkg/generated")
-	cmd.Stderr = os.Stderr
-
-	for _, file := range []string{"go.mod", "go.sum"} {
-		copyFile(file, filepath.Join(cmd.Dir, file))
+	// run from the module so the generated openapi package can find the API types
+	if err := copyGoPathToModules(customArgs); err != nil {
+		return "", err
 	}
+
+	cmd := exec.Command("go", "run", modelsSchemaGo)
+	cmd.Stderr = os.Stderr
 
 	output, err := cmd.Output()
 	if err != nil {
