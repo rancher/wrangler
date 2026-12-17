@@ -55,6 +55,12 @@
                     "text": "^(nilness|structtag)"
                 },
                 {
+                    "linters": [
+                        "govet"
+                    ],
+                    "text": "^inline:"
+                },
+                {
                     "path": "pkg/apis/management.cattle.io/v3/globaldns_types.go",
                     "text": ".*lobalDns.*"
                 },

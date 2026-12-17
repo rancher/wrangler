@@ -22,7 +22,7 @@ The current supported release lines are:
 
 | Wrangler Branch | Wrangler Major version | Supported Kubernetes Versions |
 |--------------------------|------------------------------------|------------------------------------------------|
-| main | v3.8 | v1.26 - v1.37 |
+| main | v3.8 | v1.26 - v1.38 |
 | release/v3.7 | v3.7 | v1.26 - v1.36 |
 | release/v3.6 | v3.6 | v1.26 - v1.35 |
 | release/v3.3 | v3.3 | v1.26 - v1.34 |
