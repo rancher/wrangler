@@ -14,8 +14,8 @@ import (
 	reflect "reflect"
 
 	gomock "go.uber.org/mock/gomock"
-	v1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
-	v10 "k8s.io/apiextensions-apiserver/pkg/client/applyconfiguration/apiextensions/v1"
+	v1 "k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
+	v10 "k8s.io/apiextensions-api/pkg/client/applyconfiguration/apiextensions/v1"
 	v11 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	types "k8s.io/apimachinery/pkg/types"
 	watch "k8s.io/apimachinery/pkg/watch"
@@ -116,6 +116,21 @@ func (m *MockCustomResourceDefinitionInterface) DeleteCollection(ctx context.Con
 func (mr *MockCustomResourceDefinitionInterfaceMockRecorder) DeleteCollection(ctx, opts, listOpts any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteCollection", reflect.TypeOf((*MockCustomResourceDefinitionInterface)(nil).DeleteCollection), ctx, opts, listOpts)
+}
+
+// DeleteWithResult mocks base method.
+func (m *MockCustomResourceDefinitionInterface) DeleteWithResult(ctx context.Context, name string, opts v11.DeleteOptions) (v11.APIResult, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeleteWithResult", ctx, name, opts)
+	ret0, _ := ret[0].(v11.APIResult)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteWithResult indicates an expected call of DeleteWithResult.
+func (mr *MockCustomResourceDefinitionInterfaceMockRecorder) DeleteWithResult(ctx, name, opts any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteWithResult", reflect.TypeOf((*MockCustomResourceDefinitionInterface)(nil).DeleteWithResult), ctx, name, opts)
 }
 
 // Get mocks base method.

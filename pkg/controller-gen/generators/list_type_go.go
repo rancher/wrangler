@@ -49,7 +49,7 @@ var listTypesBody = `
 // {{.type}}List is a list of {{.type}} resources
 type {{.type}}List struct {
 	metav1.TypeMeta ` + "`" + `json:",inline"` + "`" + `
-	metav1.ListMeta ` + "`" + `json:"metadata"` + "`" + `
+	metav1.ListMeta ` + "`" + `json:"metadata,omitempty"` + "`" + `
 
 	Items []{{.type}} ` + "`" + `json:"items"` + "`" + `
 }
